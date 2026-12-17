@@ -1,4 +1,13 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  --page-bg-path: url('../images/cover-image-dark.png');
+  --accent-color: #ff0070;
+  --header-theme-menu-color: #ff0070;
+  --title-color: #db00ff;
+  --heading-color: #000028;
+  --bg-color: #000028;
+  --decorated-zone-color: #ff0070;
+  --content-section-title: #ff0070;
+  --text-color: #f1b2ce;
+  --rec-display: inline;
+  
+}
