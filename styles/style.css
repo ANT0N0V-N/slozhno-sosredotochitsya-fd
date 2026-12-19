@@ -28,9 +28,7 @@
 .header__theme-menu {
   justify-self: end;
   align-self: center;
-  
   font-weight: 700;
-  
   color: var(--ui-accent-color);
   grid-column: span 2;
 }
@@ -55,8 +53,7 @@
   pointer-events: none;
 }
 
-.header__theme-menu-button:hover,
-.header__theme-menu-button_active:hover {
+.header__theme-menu-button:hover {
   border-color: rgb(from var(--ui-accent-color) r g b / 0.4);
 }
 
@@ -72,13 +69,18 @@
 .footer-focus {
   grid-column:  span 2;
   color: var(--title-color);
-  
   font-weight: 700;
   font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
-  text-shadow: 4px 4px 0 var(--accent-color);
   align-self: center;
   justify-self: center;
   line-height: 0.83;
+}
+
+.header-no-focus {
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+.footer-focus {
+  text-shadow: 2px 2px 0 var(--accent-color);
 }
 
 /* Header - Text */
@@ -87,11 +89,8 @@
   grid-column: span 2;
   align-self: center;
   justify-self: center;
-  
   font-weight: 700;
-  
   color: var(--heading-color);
-  
 }
 
 /* Header - Text - Background */
@@ -106,8 +105,6 @@
   position: absolute;
   top: 10px;
   right: 38px;
-  
-  
   font-weight: 400;
   color: var(--accent-color);
   display: var(--rec-display);
@@ -135,17 +132,19 @@
   inline-size: 25px;
   block-size: 25px;
 }
+
 .decorated-zone::before {
   top: 10px;
   right: 10px;
-  border-top: 1px solid var(--decorated-zone-color);
-  border-right: 1px solid var(--decorated-zone-color);
+  border-top: 1px solid var(--ui-accent-color);
+  border-right: 1px solid var(--ui-accent-color);
 }
+
 .decorated-zone::after {
   bottom: 10px;
   left: 10px;
-  border-bottom: 1px solid var(--decorated-zone-color);
-  border-left: 1px solid var(--decorated-zone-color);
+  border-bottom: 1px solid var(--ui-accent-color);
+  border-left: 1px solid var(--ui-accent-color);
 }
 
 /* Main - content */
@@ -174,35 +173,24 @@
 .content-section-title {
   font-size: inherit;
   font-weight: 700;
-  
   color: var(--ui-accent-color);
-  
 }
 
 .content-subtitle {
-  
   font-size: inherit;
   font-weight: 700;
-  
   color: var(--heading-color);
-  
 }
 
 .content-element-title {
-  
   font-size: inherit;
   font-weight: 400;
-  
   color: var(--heading-color);
-  
 }
 
 .content-text {
-  
   font-weight: 400;
-  
   color: var(--text-color);
-  
 }
 
 .image {
@@ -218,40 +206,22 @@
   min-block-size: 668px;
   display: grid;
   position: relative;
-  
 }
-
-/* .footer-focus {
-  color: var(--title-color);
-  
-  font-weight: 700;
-  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
-  text-shadow: 4px 4px 0 var(--accent-color);
-  align-self: center;
-  justify-self: center;
-  line-height: 0.83;
-} */
 
 /* Links */
 
 .link {
   text-decoration: none;
   text-shadow: 2px 1px 0 var(--accent-color);
-  border-radius: 0;
 }
 
 .link:hover {
-  background-image: linear-gradient(var(--text-color), var(--text-color));
-  background-size: 100% 1px;
-  background-position: 0 95%;
-  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--text-color);
 }
 
 .link:focus-visible {
-  
   outline: 1px solid var(--text-color);
   outline-offset: 2px;
-  background-image: none;
 }
 
 /* Media */
@@ -293,22 +263,25 @@
 
   /* Why hard to focus */
 
-  .element-why-hard-focus {
+  .section-why-hard-focus > article {
     grid-column: 2;
   }
 
   /* What reduces concentration */
 
-  .element-what-reduces-concentration {
-    grid-column: span 3;
+  .section-what-reduces-concentration > article {
+    grid-column: span 2;
   }
 
   /* how-concentrate-better */
 
+  .section-how-concentrate-better > article {
+    grid-column: 2;
+  }  
+
   .title-how-concentrate-better {
     grid-row: span 2;
   }
-  
 
   .subtitle-how-concentrate-better {
     grid-column: 2;
@@ -327,7 +300,6 @@
   .element-gallery {
     gap: 20px;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 192px 230px 318px;
   }
 
   .element-gallery li {
@@ -364,6 +336,7 @@
     block-size: 100%;
     inline-size: 100%;
     object-fit: cover;
+    object-position: center;
   }
 
   .rec {
@@ -409,7 +382,7 @@
   /* Why hard to focus */
 
   .section-why-hard-focus {
-    grid-template-columns: 315px 650px;
+    column-gap: 12px;
   }
 
   /* What reduces concentration */
@@ -418,7 +391,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .element-what-reduces-concentration {
+  .section-what-reduces-concentration > article {
     grid-row-start: 2;
     grid-column: span 1;
     grid-template-rows: repeat(2, min-content);
@@ -427,11 +400,8 @@
   /* how-concentrate-better */
 
   .section-how-concentrate-better {
-    grid-template-columns: 315px 650px;
-  }
-
-  .title-how-concentrate-better {
-    grid-row: span 2;
+    column-gap: 12px;
+    grid-template-columns: 1fr 2fr;
   }
   
   .subtitle-how-concentrate-better {
@@ -446,6 +416,5 @@
 
   .element-gallery {
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 260px 315px 433px;
   }
 }

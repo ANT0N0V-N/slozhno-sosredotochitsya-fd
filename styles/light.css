@@ -8,12 +8,9 @@
   --page-bg-path: url('../images/cover-image-light.png');
   --accent-color: #ff8dcb;
   --ui-accent-color: #353430;
-  
   --title-color: #ffc2e6;
   --heading-color: #353430;
   --bg-color: #fff1f7;
-  
-  
   --text-color: #353430;
   --rec-display: none; /* REC в светлой теме скрыт */
 }
@@ -22,12 +19,10 @@
   :root {
     --page-bg-path: url('../images/cover-image-light.png');
     --accent-color: #ff8dcb;
-    --header-theme-menu-color: #353430;
+    --ui-accent-color: #353430;
     --title-color: #ffc2e6;
     --heading-color: #353430;
     --bg-color: #fff1f7;
-    --decorated-zone-color: #353430;
-    --content-section-title: #353430;
     --text-color: #353430;
     --rec-display: none; /* REC в светлой теме скрыт */
   }
